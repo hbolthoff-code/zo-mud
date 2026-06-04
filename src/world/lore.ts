@@ -129,11 +129,24 @@ export class HybridLoreGen implements LoreGen {
   }
 }
 
+function resolveOpenRouterKey(): string | undefined {
+  const fromEnv = process.env.OPENROUTER_API_KEY;
+  if (fromEnv && fromEnv.startsWith("sk-or")) return fromEnv;
+  try {
+    const raw = require("fs").readFileSync("/root/.zo_secrets", "utf8") as string;
+    const m = raw.match(/^(?:export\s+)?OPENROUTER_API_KEY=["']?([^"'\n]+)["']?/m);
+    const found = m?.[1];
+    if (found && found.startsWith("sk-or")) return found;
+  } catch {}
+  return undefined;
+}
+
 const localLore = new LocalLoreGen();
-export const lore: LoreGen = process.env.OPENROUTER_API_KEY
+const openRouterKey = resolveOpenRouterKey();
+export const lore: LoreGen = openRouterKey
   ? new HybridLoreGen(
       new OpenRouterLoreGen(
-        process.env.OPENROUTER_API_KEY,
+        openRouterKey,
         process.env.OPENROUTER_MODEL ?? "meta-llama/llama-3.1-8b-instruct",
       ),
       localLore,
