@@ -100,7 +100,9 @@ export class OpenRouterLoreGen implements LoreGen {
       const data: any = await res.json();
       const content = data?.choices?.[0]?.message?.content;
       if (!content) throw new Error("openrouter: empty content");
-      const parsed = JSON.parse(content);
+      const cleaned = String(content).replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+      const jsonText = cleaned.slice(cleaned.indexOf("{"), cleaned.lastIndexOf("}") + 1) || cleaned;
+      const parsed = JSON.parse(jsonText);
       const biome: Biome = ALL_BIOMES.includes(parsed.biome) ? parsed.biome : (parent.biome ?? "ruin");
       const name = String(parsed.name ?? "Nameless Place").slice(0, 60);
       const desc = String(parsed.desc ?? "Mist hides everything you might have seen.").slice(0, 500);
