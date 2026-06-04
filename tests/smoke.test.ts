@@ -13,7 +13,7 @@ afterAll(async () => { await stopServer(); });
 test("healthz reports ok with seed rooms", async () => {
   const r = await fetch(`http://localhost:${port}/healthz`);
   expect(r.ok).toBe(true);
-  const j = await r.json();
+  const j = await r.json() as any;
   expect(j.ok).toBe(true);
   expect(j.rooms).toBeGreaterThanOrEqual(9);
   expect(j.lore).toContain("local");

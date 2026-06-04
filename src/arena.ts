@@ -367,8 +367,8 @@ function endDuel(duel: Duel): void {
   playerDuel.delete(duel.bId);
   const a = players.get(duel.aId);
   const b = players.get(duel.bId);
-  let winner: Player | null = null;
-  let loser: Player | null = null;
+  let winner: Player | undefined;
+  let loser: Player | undefined;
   if (duel.hpA <= 0 && duel.hpB <= 0) {
     const fighters = [a, b].filter((x): x is Player => !!x);
     tellArena(c(`>> ${a?.name} vs ${b?.name}: DRAW — both fall together <<`, "magenta"), fighters);

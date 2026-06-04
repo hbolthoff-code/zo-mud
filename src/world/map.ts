@@ -108,7 +108,7 @@ export function buildMap(p: Player): MapPayload {
     let cx = RADIUS;
     let cy = RADIUS;
     for (let i = p.trail.length - 1; i >= 0; i--) {
-      const t = p.trail[i]!;
+      const t: { roomId: string; leftDir: Direction } = p.trail[i]!;
       const back = REVERSE_DIR[t.leftDir];
       const [dx, dy] = DXY[back];
       const px = cx + dx;
